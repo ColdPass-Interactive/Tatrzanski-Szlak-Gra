@@ -1,0 +1,166 @@
+🗺️ PLAN GRY – Tatrzański Szlak
+1. 🎮 Główne Założenia
+Gra survivalowa w konsoli (docelowo możliwa rozbudowa o GUI).
+
+Realistyczne tło historyczne: listopad 1939, ucieczka z Polski przez Tatry na Węgry.
+
+Drużyna kilku osób próbuje przeżyć podróż w trudnych warunkach zimowych, pod okupacją.
+
+Zasoby są ograniczone, pieniądze tracą wartość.
+
+Cel: dotarcie do Węgier bez utraty wszystkich członków drużyny.
+
+2. 📁 Moduły i struktura projektu
+tatrzanski_szlak/
+├── main.py
+├── gra.py               # główna logika gry
+├── postac.py            # definicje klasy Postac
+├── mapa.py              # punkty trasy i ruch
+├── wydarzenia.py        # losowe zdarzenia i sytuacje
+├── zasoby.py            # obsługa ekwipunku i handlu
+├── sklep.py             # zakupy przed wyruszeniem
+├── constants.py         # stałe, np. ceny, max wartości
+└── utils.py             # funkcje pomocnicze
+3. 👥 Postacie i Drużyna
+Klasa Postac
+imie
+
+profesja
+
+zdrowie (0–100)
+
+zimno (0–100)
+
+glod (0–100)
+
+odziez (0–100)
+
+choroby (lista)
+
+specjalna_umiejetnosc (np. lekarz, zwiadowca)
+
+Drużyna:
+
+3–5 członków
+
+Tworzenie drużyny na początku (gracz + losowo lub ręcznie dobrani)
+
+4. 🧳 Ekwipunek i zasoby
+jedzenie
+
+woda
+
+drewno (na opał)
+
+ubrania (dobre/złe/zużyte)
+
+koce
+
+broń
+
+amunicja
+
+apteczka
+
+pieniadze
+
+mapa / kompas (opcjonalnie)
+
+Mechaniki:
+
+zużywanie zasobów codziennie (np. +1 głód, +1 zimno)
+
+niszczenie odzieży (co kilka dni)
+
+możliwość wymiany zasobów (handel)
+
+5. 🛍️ Sklep przed rozpoczęciem gry
+Funkcja sklep(), w której gracz kupuje zasoby za np. 100 zł.
+
+Wybór ilości i typu zasobów
+
+Po kilku dniach pieniądze nie będą już akceptowane
+
+6. 🗺️ Trasa i mapa
+Lista punktów trasy z nazwami i opisami:
+
+Zakopane (start)
+
+Leśniczówka
+
+Posterunek niemiecki
+
+Przełęcz
+
+Schronisko w górach
+
+Granica
+
+Węgry (meta)
+
+Każdy punkt:
+
+Dystans (dzień/dwa)
+
+Warunki pogodowe (szansa na śnieg)
+
+Możliwe zdarzenia
+
+7. 📅 Pętla gry – dzień po dniu
+Każdy dzień:
+Pokazanie statusu drużyny i zasobów
+
+Wybór akcji: ruszaj / odpocznij / eksploruj / sprawdź ekwipunek
+
+Wydarzenie losowe
+
+Aktualizacja stanu postaci (głód, zimno, zdrowie)
+
+8. ⚠️ Wydarzenia losowe
+Moduł wydarzenia.py
+
+Rodzaje:
+
+Choroba (grypa, zapalenie płuc, odmrożenia)
+
+Patrol niemiecki (ukrycie, walka, przekupstwo)
+
+Spotkanie z mieszkańcem (pomoc / kradzież / handel)
+
+Zgubienie drogi (brak mapy = większa szansa)
+
+Opady śniegu / lawina
+
+Noc bez opału = wzrost zimna
+
+9. 🧠 System decyzyjny i losowość
+Decyzje: iść dalej / odpoczywać / zużyć zasoby / uciekać / walczyć
+
+Losowość: nie zawsze przewidywalne skutki
+
+Moralne wybory: np. oddać ostatni chleb choremu dziecku
+
+10. 🧾 Zakończenie gry
+Sukces = dotarcie na Węgry z co najmniej jednym członkiem drużyny
+
+Przegrana = wszyscy umarli (głód, zimno, postrzał)
+
+Możliwe różne zakończenia:
+
+„Szczęśliwa ucieczka”
+
+„Cena wolności była wysoka”
+
+„Nigdy nie dotarli…”
+
+11. 🌱 Możliwości rozbudowy (opcjonalnie później)
+GUI (np. tkinter z prostą mapą i ikonami zasobów)
+
+System zapisu i wczytywania gry
+
+Więcej klas postaci i zdarzeń
+
+Tryb permadeath z logiem wydarzeń
+
+Multiplayer lokalny (kolejność ruchów)
+
